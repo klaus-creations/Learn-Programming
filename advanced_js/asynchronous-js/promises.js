@@ -9,6 +9,34 @@ const promise = new Promise((resolve, reject) => {
 
 });
 
+// we can link this chain using .then until we want it by returning from it if something happens in the chain like some Error we catch and can console log it but the catch only catch if it just get errors on the chains before it
 promise
-    .then((result) => result + " absolutely")
-    .then((result2) => console.log(result2));
+    .then((result) => {
+        throw new Error ("Example Error");
+        return result + " absolutely"
+    })
+    .then((result2) => console.log(result2))
+    .catch(err => console.log(err));
+
+// THe other big benefit of Promises is we can call multiple long waiting tasks at once after everythin is finished
+
+const promise2 = new Promise( (resolve, reject) => {
+    // this resolves the promises after 1000ms
+    setTimeout(resolve, 1000, "HII 1");
+})
+
+const promise3 = new Promise( (resolve, reject) => {
+    // this resolves the promises after 1000ms
+    setTimeout(resolve, 2000, "HII 2");
+})
+
+
+const promise4 = new Promise( (resolve, reject) => {
+    // this resolves the promises after 1000ms
+    setTimeout(resolve, 3000, "HII 4");
+})
+
+// Resolving all promises at once
+Promise.all([promise2, promise3, promise4])
+    .then( (vals) => console.log(vals));
+// We get all the values as an array with the order we put in the Promise.All() so we get after all finished which isafter the one which has 3000ms has finished
