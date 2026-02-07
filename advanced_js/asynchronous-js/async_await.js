@@ -26,5 +26,14 @@ const promise_api_lists = api_urls.map( function (el) {
 
 const fetchData = async function () {
     const data= await Promise.all(promise_api_lists);
-    return data;
+    return data; // this is an array of responses
+}
+
+// FOR AWAIT AWAITING BY LOOPING OVER THE PROMISES
+const fetchData2 = async function () {
+    const promise_arr = api_urls.map (el => fetch(el));
+    for await (let request of promise_arr) {
+        const data = await request.json();
+        console.log(data);
+    }
 }
