@@ -10,3 +10,21 @@ const display = async function () {
 }
 
 display();
+
+
+const api_urls = [
+    "https://www.someapi.com/profile",
+    "https://www.someapi.com/posts",
+    "https://www.someapi.com/notifications",
+]
+
+const promise_api_lists = api_urls.map( function (el) {
+    // the following returns an array of promises created by fetch
+    const response = fetch(el).then( res => res.json());
+    return response;
+})
+
+const fetchData = async function () {
+    const data= await Promise.all(promise_api_lists);
+    return data;
+}
