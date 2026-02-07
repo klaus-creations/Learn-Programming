@@ -40,3 +40,21 @@ const promise4 = new Promise( (resolve, reject) => {
 Promise.all([promise2, promise3, promise4])
     .then( (vals) => console.log(vals));
 // We get all the values as an array with the order we put in the Promise.All() so we get after all finished which isafter the one which has 3000ms has finished
+
+
+// PROMISE.ALL WITH SOME URLS
+
+const api_urls = [
+    "https://www.someapi.com/profile",
+    "https://www.someapi.com/posts",
+    "https://www.someapi.com/notifications",
+]
+
+const promise_api_lists = api_urls.map( function (el) {
+    // the following returns an array of promises created by fetch
+    return fetch(el);
+})
+
+Promise.all(promise_api_lists)
+    .then(response => response.json)
+    .then(data => console.log(data));
