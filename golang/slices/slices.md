@@ -49,4 +49,31 @@ Is the maximum length the slice may assume
 we can get the capacity of a slice using builtin cap function
 cap(mySlice)
 
+## Variadic
+Many Functions Specially in the standard library can take an arbitrary number of final arguments. This Accomplished by using "..." syntax in the function signature
 
+```go
+    // The following is just the same as pasing the slices like nums []int but in this way when we call the function we can pass it by separating by comma
+    func sum (nums ...int) int {
+        num := 0
+        for i := 0; i < len(nums); i++ {
+            num += nums[i]
+        }
+    }
+
+    sum(1, 2, 3, 4)
+    // as we know we have almost the same functionality with the fmt.Println(firstoutput, secondoutpt, thirdoutput)
+
+```
+
+## Spread Operator
+This is the oppsite of the Veriadic function which gives us the ability to connect the slice and pass it to the veriadic function so variable... makes the normal slice to be a comma separated values which can pass to the veriadic function
+
+## Append
+Used to dynamically add elements to the slice
+##### The append function is veriadic based on this all the following are valid syntax
+```go
+    slice := append(slice, firstValue)
+    slice := append(slice, firstValue, secondValue)
+    slice := append(slice, otherSlice...)
+```
