@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math"
 )
@@ -48,6 +49,23 @@ func calculatesAreaAndPerimeter (s shape) (float64, float64) {
 	perimeter := s.perimeter();
 
 	return area, perimeter;
+}
+
+// So after we pass our type to here we can check what type we have passed to it.. this is very helpful if we have type specific implementation or something like that
+func getUnderlyingType (s shape) (string, error) {
+
+	_, ok := s.(rect)
+	if ok {
+		return "It is Rectangle", nil
+	}
+
+	_, ok2 := s.(circle)
+	if ok2 {
+		return "It is Rectangle", nil
+	}
+
+
+	return "", errors.New("Wrong type")
 }
 
 func main ()  {
