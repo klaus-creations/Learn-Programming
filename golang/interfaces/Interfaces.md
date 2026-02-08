@@ -1,4 +1,4 @@
-# Interfacey
+# Interfaces
 Interfaces are collection of method signatures. this means inside the interface we will write how our methods look with the name arguments and return only we dont write any of the implemntations examples
     - area() float64 -- area method with zero argument and float64 return
     - perimeter (height, width float64) float64 -- perimeter method with two args and float64 return
@@ -16,3 +16,9 @@ Look that in java and some other programming languages we implement an an inetrf
 
 ## Type Assertion
 Is getting the underlying type we implement with by simply saying g, ok := interface.(type)unction calculates both and return
+
+## Clean Interfaces
+### Keep Interface Small
+### Interfaces shouldnt know about about satisfying types.. we can simply get that with type assertion ot type switch
+### Interfaces are not clesses
+
