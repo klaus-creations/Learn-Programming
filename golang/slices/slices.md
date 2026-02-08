@@ -76,4 +76,37 @@ Used to dynamically add elements to the slice
     slice := append(slice, firstValue)
     slice := append(slice, firstValue, secondValue)
     slice := append(slice, otherSlice...)
+
+```
+
+# Slice of Slices
+Slices Can hold other slices effectively by creating matrix or 2d
+```go
+    rows := [][]int {}
+```
+## Slices Trick
+```go
+    // Dont do this
+    someSlice := append(otherSlice, element)
+
+    // Do this instead always
+    someSlice := append(someSlice, element)
+
+    // After update always re assign to itself
+
+```
+
+## Range
+Go provide Simle and looking beautiful syntatic sugar to iterate over elements of slices
+```go
+    for INDEX, ELEMENT := range SLICE {
+
+    }
+    // example for this
+    players := []string { "Cristiano Ronaldo", "Leonel Messi", "Neymar Junior", "Zinadine Zidane", "Kylian Mbappe" }
+
+    for index el := range players {
+        fmt.Printlne(index, el)
+    }
+
 ```
