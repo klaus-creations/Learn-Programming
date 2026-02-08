@@ -15,4 +15,4 @@ Look that in java and some other programming languages we implement an an inetrf
 ```
 
 ## Type Assertion
-Is getting the underlying type we implement with by simply saying g, ok := interface.(type)
+Is getting the underlying type we implement with by simply saying g, ok := interface.(type)unction calculates both and return
