@@ -13,3 +13,6 @@ Look that in java and some other programming languages we implement an an inetrf
         Copy (sourceFile, destinationFile string) string
     }
 ```
+
+## Type Assertion
+Is getting the underlying type we implement with by simply saying g, ok := interface.(type)
