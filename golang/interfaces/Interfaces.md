@@ -4,3 +4,12 @@ Interfaces are collection of method signatures. this means inside the interface 
     - perimeter (height, width float64) float64 -- perimeter method with two args and float64 return
 ###### A type implements an interface if it has allof the methods of the given interface defined on it
 
+##### One type can implement more than one interface
+Look that in java and some other programming languages we implement an an inetrface using implements keyword bu go does this automatically so we dont have to do anything on this if our type mplements the given method in the interface we can use that interface
+
+-- for readability and better understanding for what is the intention of the interface it is better to name our arguments eg
+```go
+    type Copier interface {
+        Copy (sourceFile, destinationFile string) string
+    }
+```
