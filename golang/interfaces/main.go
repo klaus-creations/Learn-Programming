@@ -68,6 +68,20 @@ func getUnderlyingType (s shape) (string, error) {
 	return "", errors.New("Wrong type")
 }
 
+// Type switches ( the same with the above but with better look and readability
+func getunderlyingTypeWithSwitch (s shape) (string, error) {
+	switch t := s.(type) {
+		case rect:
+			fmt.Println(t)
+			return "It is rectangle", nil
+		case circle:
+			fmt.Println(t)
+			return "It is rectangle", nil
+		default:
+			return "", errors.New("Wrong Type")
+	}
+}
+
 func main ()  {
 	fmt.Println("Interfaces in Go");
 	rect1 := rect {
