@@ -104,7 +104,45 @@ function userVehicle(vehicle: Vehicle) {
     }
 }
 
+// Discriminated Unions
+// As we know we can type guard our interfaces or types but that will get worse as soon as our values increases.. because we will face a lot of if else and we may miss type when we try to acces ' "something" in someType ' so instead of this we add one field in all maybe type or kind and then based on that we can check our values
+
+interface Bird {
+    name: "Bird"
+    kind: "bird"
+    flyingSpeed: number;
+}
+
+interface Horse {
+    name: "Horse"
+    kind: "horse"
+    runningSpeed: number;
+}
+
+interface Fish {
+    name: "Fish"
+    kind: "fish"
+    swimmingSpeed: number;
+}
+
+type Animal = Fish | Bird | Horse;
 
 
+function printAnimalSpeed( an: Animal) {
+    let speed: number;
 
+    switch (an.kind) {
+        case "fish":
+            speed = an.swimmingSpeed;
+            break;
+        case "bird":
+            speed = an.flyingSpeed;
+            break;
+        case "horse":
+            speed = an.runningSpeed;
+            break;
+    }
+
+    console.log(an.name + " is running at speed of " + speed);
+}
 
