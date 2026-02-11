@@ -29,5 +29,13 @@ void stack_push(snek_stack_t *stack, void *obj) {
     stack->count++;
 }
 
+void *stack_pop(snek_stack_t *stack) {
+    if (stack->count == 0) {
+        return NULL;
+    }
+
+    return stack->data[stack->count];
+}
+
 int main () {
 }
