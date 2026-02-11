@@ -163,7 +163,22 @@ const inputElement2 = document.getElementById("input-el") as HTMLInputElement;
 // Note that this will with any type based on that the type we dont which comes from somewhere where our ts file no longer have the knowledge about the type
 
 
+// NOTE: INDEX PROPERTIES
+// this means when we make our all properties or fields in our interface or type object all to have the same type for example an error object all must should return string things but we dont how many we need so we will make all to follow one thing
+interface ErrorContainer {
+    // We can only write one like this
+    // this means every thing with this interface type must only contain properties that can be string and their value must be a string and also we can add other properties with our choice name but it must has to be a string
+    [prop: string]: string;
+    // common property as we need but it must be a string
+    // so the following must include in each one but keep in mind we can have as much as property we want but it has to all string
+    id: string;
+}
 
+const someError: ErrorContainer =  {
+    id: "1",
+    email: "Email must start with the most prominent way",
+    //....
+}
 
 
 
