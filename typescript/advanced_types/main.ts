@@ -44,3 +44,67 @@ type Universal = Combinable & Numeric;
 const f1: Universal = 12;
 
 // Note: in uniion types the intersection gives whch they have in common and in object types like type something{} or interfaces gives us the combination
+
+// NOTE: TYPE GUARDS
+// type guarding on primitive types
+function add (a: Combinable, b: Combinable) {
+    // Type Guarding from getting abnormal result
+    if (typeof a === "string" || typeof b === "string") {
+        return a.toString() + b.toString();
+    }
+
+    return a + b;
+}
+
+// type guarding in object types like type or interface
+type UnknownEmployee = Admin | Employee;
+function printUserInformation(user: UnknownEmployee) {
+    // we can simply print this because of name field exists in both Admin and Employee;
+    console.log("Name: ", user.name);
+    // but when we access one of the fields which exists only in the one type which should first check (type guarding)
+    if ("privilages" in user) {
+        console.log("privilages are: ", user.privilages);
+    }
+    if ("startDate" in user) {
+        console.log("startDate is: ", user.startDate);
+    }
+}
+
+// type guarding on classses
+class Car {
+    drive() {
+        console.log("Driving a car...");
+    }
+}
+
+class Truck {
+    drive() {
+        console.log("Driving a car...");
+    }
+
+    loadCargo(amount: number) {
+        console.log("loading cargo " + amount + " .....");
+    }
+}
+
+type Vehicle = Truck | Car;
+const v1 = new Car();
+const v2 = new Truck();
+
+function userVehicle(vehicle: Vehicle) {
+    vehicle.drive();
+
+    // Checking if our Vehicle is truck with instanceof
+    if (vehicle instanceof Truck) {
+        vehicle.loadCargo(200);
+    }
+    // The following is possible but just not recommended we may miss type or something
+    if ("loadCargo" in vehicle) {
+        vehicle.loadCargo(200);
+    }
+}
+
+
+
+
+
