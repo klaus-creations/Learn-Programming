@@ -146,3 +146,31 @@ function printAnimalSpeed( an: Animal) {
     console.log(an.name + " is running at speed of " + speed);
 }
 
+// Type Casting
+// When we get this from the dom we know that this is and html paragraph element
+const paragraphElement = document.querySelector("p");
+// this is type is HTMLParagraphELement | null --> because it may fail
+// but we dont know the type of the following it maybe paragraph or input or something but as a developer we know that this is an html element which input because we are selecting it as an id so we have to cast it to input element
+
+const inputElement = document.getElementById("input-el");
+// this type is HTMLElement | null so we cant acces .value thing so we have to tell ts this is and htlminput element
+const inputElement1 = <HTMLInputElement>document.getElementById("input-el");
+if (inputElement1) inputElement1.value = "Something in her";
+// so this works perfetcly fine (note we have to make sure that the selected element is actually an input ts no longer check by going to an html file"
+// but as we know <> tag will use in different scenario in case of react or other libraries als there is another alternative but the functionality is almost the same
+const inputElement2 = document.getElementById("input-el") as HTMLInputElement;
+
+// Note that this will with any type based on that the type we dont which comes from somewhere where our ts file no longer have the knowledge about the type
+
+
+
+
+
+
+
+
+
+
+
+
+
