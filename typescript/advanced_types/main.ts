@@ -201,7 +201,10 @@ function adding (a: NumOrStr, b:NumOrStr) {
     return a + b;
 }
 
+// Optional Chaining ?. check if something exist and then access the value we want specially in fetching or something similar like that
 
+
+// Nullish Coelescing ?? this is if the value we gets is either null undefined we assign this value to it.. so val = somethingFetched ?? "DEFAULT" if it is undefined or null only with regular js we have || but this only checks if its falsy value only so for exampke it gives us false with "" so we have to make sure that
 
 
 
