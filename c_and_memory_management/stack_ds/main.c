@@ -18,5 +18,16 @@ snek_stack_t *stack_new( size_t capacity) {
     return s;
 }
 
+void stack_push(snek_stack_t *stack, void *obj) {
+    if (stack->count == stack->capacity) {
+        stack->capacity *= 2;
+        stack->data = realloc(stack->data, sizeof(void*) * stack->capacity);
+        if (stack->data == NULL) { return; }
+    }
+
+    stack->data[stack->count] = obj;
+    stack->count++;
+}
+
 int main () {
 }
