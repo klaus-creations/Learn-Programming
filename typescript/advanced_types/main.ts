@@ -178,8 +178,28 @@ const someError: ErrorContainer =  {
     id: "1",
     email: "Email must start with the most prominent way",
     //....
+
 }
 
+// NOTE: FUNCTION OVERLOADS
+// look there are a situations like we dont surely know what is our function return type based on our arguments or something so in this time there is a concept function overload we tell our function to return something based on somecondition like arguments type see the following example
+
+type NumOrStr = string | number;
+
+// we tell our function that what will be our return based on our arguments so this will give us the power on the return to work with... so we are sure what will be the returned value
+function adding (a: number, b: number): number;
+function adding (a: string, b: string): string;
+function adding (a: string, b: number): string;
+function adding (a: number, b: string): string;
+function adding (a: NumOrStr, b:NumOrStr) {
+    // as we know this return can be either number or string so we have to make sure to work with this thing
+    if (typeof a === "string" || typeof b === "string" ) {
+        return a.toString() + b.toString();
+    }
+
+
+    return a + b;
+}
 
 
 
