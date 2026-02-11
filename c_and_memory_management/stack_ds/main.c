@@ -18,6 +18,20 @@ snek_stack_t *stack_new( size_t capacity) {
     return s;
 }
 
+// Function to free our memory allocation which we use in every Function
+void stack_free(snek_stack_t *stack) {
+    if (stack == NULL) {
+        return;
+    }
+
+    // this is easy to forget so we can use this func everytime we need
+    if (stack->data != NULL) {
+        free(stack->data);
+    }
+
+    free(stack);
+}
+
 void stack_push(snek_stack_t *stack, void *obj) {
     if (stack->count == stack->capacity) {
         stack->capacity *= 2;
