@@ -1,0 +1,28 @@
+package main
+
+import "fmt"
+
+// FIRST CLASS AND HIGHER ORDER FUNCTIONS
+//First Class FUnctions -->
+
+func add(x, y int) int {
+	return x + y;
+}
+
+func multiply(x, y int) int {
+	return x * y;
+}
+
+func aggregate(x, y,z int, arithematic func(int, int) int) int {
+	return arithematic(arithematic(x, y), z);
+}
+
+
+func main () {
+	val := aggregate(1, 2,3, add);
+	val2 := aggregate(1, 2, 3, multiply);
+
+	fmt.Println(val);
+	fmt.Println(val2);
+	fmt.Println("Hello world")
+}
