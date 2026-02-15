@@ -16,5 +16,5 @@
     }
 
 ```
-
-
+## Defer
+###### It allows a function to executed automatically just before its enclosing function returns
