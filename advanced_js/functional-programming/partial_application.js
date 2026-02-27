@@ -1,0 +1,6 @@
+// Partial Application means we insert our some of the arguments in our first call but in the second we should... we call with the rest of the arguments....
+// currying in every call one argument at a time.. in every call but in partial in first call some and in the rest all other...
+
+const multiply = ( a, b, c ) => ( a * b * c );
+const partialMultiplier = multiply.bind(null, 7);
+console.log(partialMultiplier(1, 2));
